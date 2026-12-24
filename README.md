@@ -36,6 +36,18 @@ The main goal of this project is to create an easy-to-use desktop application wh
 - Save edited images
 - Scrollable editing tools panel
 
+### Digital Image Processing Lab
+- Sobel, Prewitt, Laplacian, and Canny-style edge detection
+- Editable 3×3 and 5×5 convolution kernels with mean, Gaussian, emboss, and sharpen presets
+- Gamma, logarithmic, and power-law transforms, bit-plane slicing, and intensity-level slicing
+- Gaussian and salt-and-pepper noise, mean and median denoising, MSE, and PSNR
+- FFT spectrum display and ideal, Gaussian, and Butterworth low-pass and high-pass filters
+- Binary morphology: erosion, dilation, opening, and closing
+- Histogram matching to a reference image with before-and-after RGB histograms
+- HSV, YCbCr, and Lab channel views
+- Nearest, bilinear, bicubic, and Lanczos resize interpolation
+- K-means color quantization
+
 ## Technologies Used
 
 - Python 3.12

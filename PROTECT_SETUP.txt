@@ -1,0 +1,22 @@
+Protect from AI editing: setup
+
+The Protect feature needs two extra Python packages and a one-time model download.
+
+Easiest: run.bat now installs these packages automatically the first time you start the app.
+Only follow the manual steps below if that install fails.
+
+Manual steps:
+1. Open a terminal in the DIPLab Studio folder and activate the venv:
+       .venv\Scripts\activate
+2. Install the packages (CPU version works; NVIDIA GPU is much faster):
+       pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+       pip install diffusers safetensors
+   For an NVIDIA GPU, use the cu121 or cu118 index URL from pytorch.org instead.
+3. Open the app, click Tools > Protect from AI, choose a strength, and click Protect picture.
+   The first run downloads about 335 MB of model files from Hugging Face.
+
+Speed: about 1-2 minutes per picture on a CPU, a few seconds on a GPU.
+Save the protected picture as PNG. JPEG compression can weaken the protection.
+
+The method is PhotoGuard (MIT licence, see protect_LICENSE_photoguard.txt).
+The protection is not guaranteed.

@@ -7,46 +7,57 @@
 <script src="/eel.js"></script>
 <style>
   :root {
-    --bg:#0a0e17; --surface:#111726; --surface2:#182034; --border:#232d45;
-    --text:#e8ecf5; --muted:#8693ad; --accent:#5b8cff; --accent2:#7c5cff; --track:#2a3452;
+    --bg:#eceef4; --surface:rgba(255,255,255,.72); --surface2:rgba(255,255,255,.92); --border:#d8dce6;
+    --text:#2a2530; --muted:#7f7a88; --accent:#b3173d; --accent2:#7e0f2b; --track:#dcdfe7;
+    --glass:blur(18px) saturate(140%); --shadow:0 10px 30px rgba(70,40,60,.12);
   }
   * { box-sizing:border-box; }
   html,body { height:100%; margin:0; }
-  body { font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text);
+  body { font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif; color:var(--text);
+         background:linear-gradient(150deg,#fbfbfd 0%,#e9ebf1 50%,#f5f2f4 100%);
          display:flex; flex-direction:column; overflow:hidden; font-size:13px; user-select:none; }
   ::-webkit-scrollbar { width:8px; height:8px; }
-  ::-webkit-scrollbar-thumb { background:#2a3550; border-radius:8px; }
-  ::-webkit-scrollbar-thumb:hover { background:#3a4870; }
+  ::-webkit-scrollbar-thumb { background:#c9ccd6; border-radius:8px; }
+  ::-webkit-scrollbar-thumb:hover { background:#aeb3c1; }
   ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background:transparent; }
   svg { width:16px; height:16px; flex-shrink:0; }
   img { -webkit-user-drag:none; user-drag:none; }
 
   /* ---------- top bar ---------- */
-  .topbar { height:54px; background:var(--surface); border-bottom:1px solid var(--border);
+  .topbar { height:54px; background:var(--surface); backdrop-filter:var(--glass); -webkit-backdrop-filter:var(--glass);
+            border-bottom:1px solid var(--border); box-shadow:0 4px 18px rgba(70,40,60,.06);
             display:flex; align-items:center; gap:10px; padding:0 14px; flex-shrink:0; position:relative; z-index:16; }
   .brand { display:flex; align-items:center; gap:10px; margin:0 4px 0 6px; }
   .logo { width:36px; height:36px; border-radius:50%; object-fit:cover; display:block;
-          border:2px solid var(--accent); box-shadow:0 0 0 3px rgba(91,140,255,.18); }
-  .brand b { font-size:15px; letter-spacing:.2px; } .brand small { color:var(--muted); display:block; font-size:10px; letter-spacing:1.2px; margin-top:-1px; }
+          border:2px solid var(--accent); box-shadow:0 0 0 3px rgba(179,23,61,.15); }
+  .brand b { font-size:15px; letter-spacing:.2px; color:var(--accent2); } .brand small { color:var(--muted); display:block; font-size:10px; letter-spacing:1.2px; margin-top:-1px; }
   .sep { width:1px; height:24px; background:var(--border); margin:0 4px; }
   .spacer { flex:1; }
   button { font:600 12.5px "Segoe UI Variable","Segoe UI",sans-serif; color:var(--text); cursor:pointer; border:0; }
-  .btn { display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 13px; border-radius:9px;
-         background:var(--surface2); border:1px solid var(--border); transition:.15s; }
-  .btn:hover { background:#202a44; border-color:#33406a; }
+  .btn { display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 14px; border-radius:12px;
+         background:linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 50%, rgba(220,226,238,.5) 100%);
+         backdrop-filter:blur(10px) saturate(160%); -webkit-backdrop-filter:blur(10px) saturate(160%);
+         border:1.5px solid rgba(255,255,255,.95); transition:.15s;
+         box-shadow:0 6px 14px rgba(60,40,70,.18), inset 0 1px 3px rgba(255,255,255,.95), inset 0 -2px 4px rgba(120,130,160,.2); }
+  .btn:hover { border-color:#fff; box-shadow:0 10px 20px rgba(60,40,70,.25), inset 0 1px 3px #fff, inset 0 -2px 4px rgba(120,130,160,.25); transform:translateY(-1px); }
   .btn.icon { width:34px; padding:0; justify-content:center; }
-  .btn.primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; color:#fff; }
-  .btn.primary:hover { filter:brightness(1.12); }
-  .btn.on { background:#2a3658; border-color:var(--accent); }
+  .btn.primary { background:linear-gradient(180deg, rgba(232,70,105,.95) 0%, rgba(179,23,61,.88) 50%, rgba(126,15,43,.92) 100%);
+                 border-color:rgba(255,255,255,.55); color:#fff; text-shadow:0 1px 2px rgba(80,0,20,.35);
+                 box-shadow:0 8px 20px rgba(179,23,61,.38), inset 0 1px 3px rgba(255,255,255,.6), inset 0 -2px 4px rgba(80,0,20,.25); }
+  .btn.primary:hover { filter:brightness(1.08); }
+  .btn.on { background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(246,205,216,.55)); border-color:var(--accent); color:var(--accent2); }
+  .qbox { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:11px; }
+  .qbox input { width:56px; padding:6px 6px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--text); font:600 12px "Segoe UI Variable","Segoe UI",sans-serif; user-select:text; }
   .zoom { display:flex; align-items:center; gap:4px; }
   .zoom span { width:44px; text-align:center; color:var(--muted); font-variant-numeric:tabular-nums; }
 
   /* ---------- layout ---------- */
   main { flex:1; display:grid; grid-template-columns:1fr 300px; min-height:0; position:relative; }
-  .stage-wrap { position:relative; min-width:0; min-height:0; display:flex; padding:14px; background:
-      radial-gradient(1200px 500px at 50% -10%, #141c33 0%, var(--bg) 70%); }
+  .stage-wrap { position:relative; min-width:0; min-height:0; display:flex; padding:14px;
+      background:radial-gradient(1200px 500px at 50% -10%, #ffffff 0%, transparent 70%); }
   #stage { flex:1; display:none; min-width:0; min-height:0; }
-  .pane { position:relative; flex:1; min-height:0; min-width:0; background:#080b13; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  .pane { position:relative; flex:1; min-height:0; min-width:0; background:linear-gradient(180deg,#c4c8d1 0%,#aeb3bd 100%); border:1px solid #9ea3ae; border-radius:18px;
+          overflow:hidden; box-shadow:inset 0 0 0 6px rgba(255,255,255,.6), var(--shadow); }
   .view { position:absolute; inset:0; overflow:auto; display:flex; }
   .view img { margin:auto; flex-shrink:0; display:block; }
   .tag { position:absolute; top:12px; right:12px; z-index:3; display:none; background:var(--accent); color:#fff;
@@ -55,147 +66,310 @@
   /* ---------- custom crop ---------- */
   #cropLayer { position:absolute; inset:0; display:none; z-index:5; overflow:hidden; pointer-events:none; }
   #cropBox { position:absolute; border:1.5px solid #fff; cursor:move; pointer-events:auto; touch-action:none;
-             box-shadow:0 0 0 9999px rgba(4,6,12,.62);
+             box-shadow:0 0 0 9999px rgba(40,20,30,.42);
              background:
-               linear-gradient(to right, transparent calc(33.33% - .5px), rgba(255,255,255,.35) calc(33.33% - .5px) calc(33.33% + .5px), transparent calc(33.33% + .5px) calc(66.66% - .5px), rgba(255,255,255,.35) calc(66.66% - .5px) calc(66.66% + .5px), transparent calc(66.66% + .5px)),
-               linear-gradient(to bottom, transparent calc(33.33% - .5px), rgba(255,255,255,.35) calc(33.33% - .5px) calc(33.33% + .5px), transparent calc(33.33% + .5px) calc(66.66% - .5px), rgba(255,255,255,.35) calc(66.66% - .5px) calc(66.66% + .5px), transparent calc(66.66% + .5px)); }
-  .ch { position:absolute; width:12px; height:12px; background:#fff; border-radius:3px; transform:translate(-50%,-50%); box-shadow:0 0 0 1px rgba(0,0,0,.45); }
+               linear-gradient(to right, transparent calc(33.33% - .5px), rgba(255,255,255,.5) calc(33.33% - .5px) calc(33.33% + .5px), transparent calc(33.33% + .5px) calc(66.66% - .5px), rgba(255,255,255,.5) calc(66.66% - .5px) calc(66.66% + .5px), transparent calc(66.66% + .5px)),
+               linear-gradient(to bottom, transparent calc(33.33% - .5px), rgba(255,255,255,.5) calc(33.33% - .5px) calc(33.33% + .5px), transparent calc(33.33% + .5px) calc(66.66% - .5px), rgba(255,255,255,.5) calc(66.66% - .5px) calc(66.66% + .5px), transparent calc(66.66% + .5px)); }
+  .ch { position:absolute; width:12px; height:12px; background:#fff; border-radius:3px; transform:translate(-50%,-50%); box-shadow:0 0 0 1px rgba(0,0,0,.35); }
   .ch::after { content:""; position:absolute; inset:-8px; }
   #cropInfo, #toolInfo, #convInfo { text-align:center; color:var(--accent); font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; padding:2px 0 4px; }
 
   /* empty state */
   #empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
-           border:2px dashed #2b3757; border-radius:18px; color:var(--muted); cursor:pointer; transition:.2s; }
-  #empty:hover { border-color:var(--accent); background:rgba(91,140,255,.04); }
+           border:2px dashed #9ea3ae; border-radius:18px; color:var(--muted); cursor:pointer; transition:.2s; background:linear-gradient(180deg,#c4c8d1 0%,#aeb3bd 100%); }
+  #empty:hover { border-color:var(--accent); background:rgba(179,23,61,.04); }
   #empty .big { width:72px; height:72px; border-radius:20px; display:grid; place-items:center; color:#fff;
-                background:linear-gradient(135deg,var(--accent),var(--accent2)); }
+                background:linear-gradient(180deg,#c81f4a,var(--accent2)); box-shadow:0 10px 24px rgba(179,23,61,.3); }
   #empty .big svg { width:34px; height:34px; }
-  #empty h2 { margin:6px 0 0; color:var(--text); font-size:18px; }
-  kbd { background:var(--surface2); border:1px solid var(--border); border-radius:5px; padding:1px 6px; font-size:11px; color:#cdd6ea; }
+  #empty h2 { margin:6px 0 0; color:var(--accent2); font-size:18px; }
+  kbd { background:#fff; border:1px solid var(--border); border-radius:5px; padding:1px 6px; font-size:11px; color:var(--text); }
 
   /* ---------- slide-in tools drawer ---------- */
   #drawer { position:fixed; top:54px; bottom:30px; left:0; width:300px; z-index:15; background:var(--surface);
-            border-right:1px solid var(--border); box-shadow:12px 0 40px rgba(0,0,0,.45);
+            backdrop-filter:var(--glass); -webkit-backdrop-filter:var(--glass);
+            border-right:1px solid var(--border); box-shadow:12px 0 40px rgba(70,40,60,.18);
             transform:translateX(-104%); transition:transform .42s cubic-bezier(.22,1,.36,1); display:flex; flex-direction:column; }
   #drawer.open { transform:translateX(0); }
   .dhead { display:flex; justify-content:space-between; align-items:center; padding:14px 16px 6px; }
-  .dhead b { font-size:14px; letter-spacing:.3px; }
+  .dhead b { font-size:14px; letter-spacing:.3px; color:var(--accent2); }
   .dbody { flex:1; overflow-y:auto; padding:0 12px 20px; }
   .grp header { display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding:12px 6px 8px;
-                font-size:11px; letter-spacing:1.3px; font-weight:700; color:#9db4ff; text-transform:uppercase; }
+                font-size:11px; letter-spacing:1.3px; font-weight:700; color:var(--accent); text-transform:uppercase; }
   .grp header i { font-style:normal; color:var(--muted); transition:.2s; }
   .grp.closed header i { transform:rotate(-90deg); }
   .grp.closed .tiles { display:none; }
   #drawer.open .grp { animation:slideIn .5s cubic-bezier(.22,1,.36,1) both; }
   @keyframes slideIn { from { opacity:0; transform:translateX(-26px); } to { opacity:1; transform:none; } }
   .tiles { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
-  .tile { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:10px 6px 9px;
-          display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:#cdd6ea;
-          text-align:center; transition:.15s; line-height:1.2; }
-  .tile:hover { border-color:var(--accent); background:#1d2742; color:#fff; transform:translateY(-1px); }
+  .tile { background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.4)); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1.5px solid rgba(255,255,255,.95); border-radius:12px; padding:10px 6px 9px;
+          display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:var(--text);
+          text-align:center; transition:.15s; line-height:1.2; box-shadow:0 2px 6px rgba(70,40,60,.06); }
+  .tile:hover { border-color:var(--accent); background:linear-gradient(#fff,#fbeef2); color:var(--accent2); transform:translateY(-1px); }
   .tile:active { transform:none; }
   .gl { font:400 19px "Segoe UI Symbol","Segoe UI",sans-serif; color:var(--accent); height:24px; display:grid; place-items:center; }
 
   /* ---------- right panel + dial ---------- */
-  .panel { background:var(--surface); border-left:1px solid var(--border); overflow-y:auto; padding:6px 18px 20px; }
-  .ptitle { font-size:10.5px; letter-spacing:1.4px; color:var(--muted); font-weight:700; margin:16px 2px 10px; }
-  .hist { background:#080b13; border:1px solid var(--border); border-radius:10px; padding:8px; }
+  .panel { background:linear-gradient(180deg,#c4c8d1 0%,#aeb3bd 100%); border-left:1px solid #9ea3ae; overflow-y:auto; padding:6px 18px 20px; }
+  .ptitle { font-size:10.5px; letter-spacing:1.4px; color:var(--accent); font-weight:700; margin:16px 2px 10px; }
+  .hist { background:#fff; border:1px solid var(--border); border-radius:12px; padding:8px; box-shadow:inset 0 1px 3px rgba(70,40,60,.06); }
   .hist canvas { width:100%; height:60px; display:block; }
   .dimrow { display:flex; justify-content:space-between; margin:8px 2px 0; color:var(--muted); font-size:12px; }
   .dimrow b { color:var(--text); font-weight:600; }
 
   .dial { position:relative; width:240px; height:240px; margin:22px auto 8px; }
   .dial.swap { animation:dialIn .6s cubic-bezier(.2,.9,.25,1); }
+  .dial::after { content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none; z-index:5;
+                 background:linear-gradient(125deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,.28) 100%);
+                 -webkit-mask:radial-gradient(circle closest-side, #000 92%, transparent 100%); mask:radial-gradient(circle closest-side, #000 92%, transparent 100%); }
   @keyframes dialIn { from { opacity:0; transform:rotate(-80deg) scale(.88); } to { opacity:1; transform:none; } }
   .notch { position:absolute; left:50%; top:-12px; margin-left:-7px; width:0; height:0; z-index:4;
            border-left:7px solid transparent; border-right:7px solid transparent; border-top:10px solid var(--accent); }
   .ring { position:absolute; inset:0; border-radius:50%; cursor:grab; touch-action:none;
-          background:radial-gradient(circle at 50% 35%, #1c2542, #0d1221 72%); border:1px solid var(--border);
-          box-shadow:inset 0 0 30px rgba(0,0,0,.55), 0 12px 32px rgba(0,0,0,.4);
+          background:radial-gradient(circle at 50% 28%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.45) 38%, rgba(214,222,236,.38) 78%, rgba(190,200,220,.5) 100%);
+          backdrop-filter:blur(12px) saturate(160%); -webkit-backdrop-filter:blur(12px) saturate(160%);
+          border:2px solid rgba(255,255,255,.95);
+          box-shadow:0 20px 42px rgba(60,40,70,.28), 0 2px 6px rgba(60,40,70,.18),
+                     inset 0 3px 10px rgba(255,255,255,.9), inset 0 -14px 26px rgba(120,130,160,.35), inset 0 0 0 10px rgba(255,255,255,.18);
           transform:rotate(var(--ring,0deg)); transition:transform .6s cubic-bezier(.2,.9,.25,1); }
   .ring:active { cursor:grabbing; }
   .ring.drag { transition:none; }
   .ring::before { content:""; position:absolute; inset:4px; border-radius:50%;
-          background:repeating-conic-gradient(from 0deg, #3d4a75 0 .8deg, transparent .8deg 6deg);
+          background:repeating-conic-gradient(from 0deg, #c9cdd8 0 .8deg, transparent .8deg 6deg);
           -webkit-mask:radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
                   mask:radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); }
-  .lab { position:absolute; left:50%; top:50%; width:0; height:0; }
-  .lab span { position:absolute; white-space:nowrap; font-size:11.5px; font-weight:700; color:#6f7ca0; cursor:pointer;
+  .lab { position:absolute; left:50%; top:50%; width:0; height:0; z-index:2; }
+  .lab span { position:absolute; white-space:nowrap; font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer;
               transform:translate(-50%,-50%) rotate(var(--cr,0deg)); transition:transform .6s cubic-bezier(.2,.9,.25,1), color .25s; }
   .ring.drag .lab span { transition:color .25s; }
-  .lab.active span { color:#fff; }
+  .lab.active span { color:var(--accent2); font-weight:800; }
   .lab.mod span::after { content:""; display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--accent); margin-left:5px; vertical-align:middle; }
   .cap { position:absolute; left:50%; top:20px; width:106px; height:32px; margin-left:-53px; border-radius:18px; z-index:3;
-         background:rgba(91,140,255,.14); border:1px solid rgba(91,140,255,.6); pointer-events:none; }
+         background:rgba(179,23,61,.10); border:1px solid rgba(179,23,61,.45); pointer-events:none; }
   .hub { position:absolute; left:50%; top:50%; width:96px; height:96px; margin:-48px; border-radius:50%; z-index:2;
-         background:#0a0f1d; border:1px solid var(--border); box-shadow:0 4px 18px rgba(0,0,0,.55);
+         background:radial-gradient(circle at 50% 30%, rgba(255,255,255,.9), rgba(255,255,255,.35) 70%);
+         backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1.5px solid rgba(255,255,255,.95);
+         box-shadow:0 8px 20px rgba(60,40,70,.25), inset 0 2px 6px rgba(255,255,255,.9);
          display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; }
   .hub small { font-size:10px; color:var(--muted); letter-spacing:.6px; }
-  .hub b { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:1px; max-width:84px; text-align:center; line-height:1.1; }
+  .hub b { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin-top:1px; max-width:84px; text-align:center; line-height:1.1; color:var(--accent2); }
   .lab span.thumb { display:flex; flex-direction:column; align-items:center; gap:2px; }
-  .lab span.thumb img { pointer-events:none; width:42px; height:42px; border-radius:50%; object-fit:cover; display:block; border:2px solid #2a3452; transition:.25s; }
-  .lab span.thumb small { font-size:9px; font-weight:700; letter-spacing:.2px; color:#8693ad; transition:color .25s; }
-  .lab.active span.thumb img { border-color:var(--accent); box-shadow:0 0 0 3px rgba(91,140,255,.4); transform:scale(1.14); }
-  .lab.active span.thumb small { color:#fff; }
+  .lab span.thumb img { pointer-events:none; width:42px; height:42px; border-radius:50%; object-fit:cover; display:block; border:2px solid #fff; box-shadow:0 2px 6px rgba(70,40,60,.2); transition:.25s; }
+  .lab span.thumb small { font-size:9px; font-weight:700; letter-spacing:.2px; color:var(--muted); transition:color .25s; }
+  .lab.active span.thumb img { border-color:var(--accent); box-shadow:0 0 0 3px rgba(179,23,61,.3); transform:scale(1.14); }
+  .lab.active span.thumb small { color:var(--accent2); }
   .dial.thumbs .cap { display:none; }
   /* pan the zoomed picture with the mouse */
   .view.pannable { cursor:grab; } .view.panning { cursor:grabbing; }
   /* resize panel */
-  .seg3 { display:flex; gap:2px; background:var(--surface2); border:1px solid var(--border); border-radius:11px; padding:3px; margin:4px 0 16px; }
-  .seg3 button { flex:1; height:30px; background:none; color:var(--muted); border-radius:8px; font-size:11.5px; }
-  .seg3 button.on { background:#2a3658; color:#fff; }
+  .seg3 { display:flex; gap:2px; background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:3px; margin:4px 0 16px; }
+  .seg3 button { flex:1; height:30px; background:none; color:var(--muted); border-radius:9px; font-size:11.5px; }
+  .seg3 button.on { background:linear-gradient(#c81f4a,var(--accent2)); color:#fff; }
   .rz2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .fld { margin-bottom:12px; }
-  .fh { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:600; color:#cdd6ea; margin-bottom:6px; min-height:20px; }
+  .fh { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:600; color:var(--text); margin-bottom:6px; min-height:20px; }
   .fh i { font-style:normal; font-weight:400; color:var(--muted); margin-left:4px; }
-  #resizePanel input[type=number], #resizePanel select { width:100%; background:var(--surface2); color:var(--text); border:1px solid var(--border);
-        border-radius:9px; padding:9px 10px; font:600 13px "Segoe UI Variable","Segoe UI",sans-serif; outline:none; user-select:text; }
+  #resizePanel input[type=number], #resizePanel select { width:100%; background:#fff; color:var(--text); border:1px solid var(--border);
+        border-radius:10px; padding:9px 10px; font:600 13px "Segoe UI Variable","Segoe UI",sans-serif; outline:none; user-select:text; }
   #resizePanel input[type=number]:focus, #resizePanel select:focus { border-color:var(--accent); }
   #resizePanel select.unit { width:auto; padding:1px 2px; background:none; border:0; font-size:12px; }
-  #resizePanel select option { background:#182034; color:#e8ecf5; }
-  .chk { display:flex; align-items:center; gap:8px; font-size:12.5px; color:#cdd6ea; margin:2px 0 8px; cursor:pointer; }
+  #resizePanel select option { background:#fff; color:var(--text); }
+  .chk { display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text); margin:2px 0 8px; cursor:pointer; }
   .chk input { accent-color:var(--accent); width:15px; height:15px; }
   #rzInfo { text-align:center; color:var(--accent); font-size:12.5px; font-weight:700; margin:8px 0 14px; min-height:18px; }
-  #rzInfo.bad { color:#f87171; }
-  .exph { display:flex; justify-content:space-between; font-weight:700; font-size:14px; padding:12px 2px 10px; border-top:1px solid var(--border); cursor:pointer; }
+  #rzInfo.bad { color:#c92a4a; }
+  .exph { display:flex; justify-content:space-between; font-weight:700; font-size:14px; padding:12px 2px 10px; border-top:1px solid var(--border); cursor:pointer; color:var(--accent2); }
   .rzrow { display:grid; grid-template-columns:1fr 72px; gap:8px; }
   .note { color:var(--muted); font-size:11px; margin:-4px 2px 12px; }
-  .slrow { display:flex; justify-content:space-between; font-weight:600; color:#cdd6ea; margin:0 2px 8px; font-size:12px; }
+  .slrow { display:flex; justify-content:space-between; font-weight:600; color:var(--text); margin:0 2px 8px; font-size:12px; }
   .slrow b { color:var(--accent); font-variant-numeric:tabular-nums; }
   .dhint { text-align:center; color:var(--muted); font-size:11px; margin:2px 0 14px; }
 
-  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:4px; outline:none; cursor:pointer; background:var(--track); }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#fff;
-        box-shadow:0 0 0 3px rgba(91,140,255,.35); transition:.15s; }
-  input[type=range]::-webkit-slider-thumb:hover { box-shadow:0 0 0 6px rgba(91,140,255,.3); }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:5px; outline:none; cursor:pointer; background:var(--track); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:17px; height:17px; border-radius:50%;
+        background:radial-gradient(circle at 50% 30%,#ffffff,#eceef3); border:1px solid #d0d4de;
+        box-shadow:0 2px 6px rgba(70,40,60,.25); transition:.15s; }
+  input[type=range]::-webkit-slider-thumb:hover { box-shadow:0 0 0 5px rgba(179,23,61,.18), 0 2px 6px rgba(70,40,60,.25); }
   .valrow { padding:6px 4px 0; }
   .btnrow { display:flex; flex-direction:column; gap:8px; margin-top:18px; }
   .btnrow .btn { justify-content:center; width:100%; }
   .hint { color:var(--muted); font-size:11px; text-align:center; margin-top:12px; line-height:1.9; }
 
   /* status bar */
-  footer { height:30px; background:var(--surface); border-top:1px solid var(--border); display:flex; align-items:center;
+  footer { height:30px; background:var(--surface); backdrop-filter:var(--glass); -webkit-backdrop-filter:var(--glass);
+           border-top:1px solid var(--border); display:flex; align-items:center;
            justify-content:space-between; padding:0 14px; color:var(--muted); font-size:11.5px; flex-shrink:0; position:relative; z-index:16; }
-  footer .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#34d399; margin-right:8px; }
+  footer .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#2bb673; margin-right:8px; }
 
   /* overlays */
-  #busy { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(8,11,19,.45); z-index:30; }
+  #busy { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(60,30,45,.25); z-index:30; }
   #busy.on { display:flex; }
-  .spin { width:38px; height:38px; border-radius:50%; border:4px solid #2a3452; border-top-color:var(--accent); animation:sp .8s linear infinite; }
+  .spin { width:38px; height:38px; border-radius:50%; border:4px solid #e3d5da; border-top-color:var(--accent); animation:sp .8s linear infinite; }
   @keyframes sp { to { transform:rotate(360deg); } }
-  #drop { position:fixed; inset:12px; border:3px dashed var(--accent); border-radius:20px; background:rgba(91,140,255,.12);
-          display:none; align-items:center; justify-content:center; font-size:22px; font-weight:700; z-index:40; pointer-events:none; }
+  #drop { position:fixed; inset:12px; border:3px dashed var(--accent); border-radius:20px; background:rgba(179,23,61,.08);
+          display:none; align-items:center; justify-content:center; font-size:22px; font-weight:700; color:var(--accent2); z-index:40; pointer-events:none; }
   #drop.on { display:flex; }
   #toasts { position:fixed; bottom:44px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:8px; z-index:50; align-items:center; }
-  .toast { background:#1c2540; border:1px solid #33406a; padding:10px 18px; border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,.4);
-           transition:.4s; animation:up .25s; } .toast.err { border-color:#b4414a; background:#34181d; } .toast.ok { border-color:#22805a; background:#12281f; }
+  .toast { background:#fff; border:1px solid var(--border); padding:10px 18px; border-radius:12px; box-shadow:0 10px 30px rgba(70,40,60,.2);
+           transition:.4s; animation:up .25s; color:var(--text); }
+  .toast.err { border-color:#e9a3af; background:#fdf0f2; color:#7e0f2b; } .toast.ok { border-color:#9ddbbf; background:#effaf5; color:#14532d; }
+  body.black .toast { background:#141414; color:#f2f2f2; border-color:#333; }
+  body.black .toast.err { background:#2a0d14; color:#ffb3c1; border-color:#7e0f2b; }
+  body.black .toast.ok { background:#0d2318; color:#a7f3c9; border-color:#1f6b45; }
   .toast.out { opacity:0; transform:translateY(8px); } @keyframes up { from { opacity:0; transform:translateY(10px); } }
-  #modal { position:fixed; inset:0; background:rgba(4,6,12,.7); display:none; align-items:center; justify-content:center; z-index:20; }
-  #modalBox { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; max-width:96vw; max-height:92vh; overflow:auto; }
-  #modalBox h3 { margin:0 0 14px; font-size:15px; }
+  #modal { position:fixed; inset:0; background:rgba(60,30,45,.35); display:none; align-items:center; justify-content:center; z-index:20; }
+  #modalBox { background:var(--surface); backdrop-filter:var(--glass); border:1px solid var(--border); border-radius:18px; padding:20px; max-width:96vw; max-height:92vh; overflow:auto; box-shadow:var(--shadow); }
+  #modalBox h3 { margin:0 0 14px; font-size:15px; color:var(--accent2); }
   #modalBody { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
-  #modalBody div { text-align:center; color:#cdd6ea; } #modalBody img { max-width:290px; border-radius:10px; display:block; margin-top:8px; }
+  #modalBody div { text-align:center; color:var(--text); } #modalBody img { max-width:290px; border-radius:10px; display:block; margin-top:8px; }
   canvas { border-radius:10px; }
+
+  /* ---------- black theme (toggle with the round button in the top bar) ---------- */
+  body.black { background:#000; --bg:#000000; --surface:rgba(12,12,12,.92); --surface2:#151515; --border:#2a2a2a; --track:#2e2e2e; --muted:#9a9a9a; --text:#f2f2f2; --accent2:#ff5c7a; }
+  body.black .stage-wrap { background:#000; }
+  body.black .pane { box-shadow:none; }
+  body.black .btn { background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.04)); border-color:rgba(255,255,255,.3); box-shadow:0 6px 14px rgba(0,0,0,.5), inset 0 1px 2px rgba(255,255,255,.25); color:#f2f2f2; }
+  body.black .btn:hover { background:#1e1e1e; border-color:#3a3a3a; }
+  body.black .btn.on { background:#202020; border-color:var(--accent); color:#fff; }
+  body.black .tile { background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.03)); border-color:rgba(255,255,255,.28); box-shadow:inset 0 1px 2px rgba(255,255,255,.2); color:#f2f2f2; }
+  body.black .tile:hover { background:#1e1e1e; color:#fff; }
+  body.black .ring { background:radial-gradient(circle at 50% 28%, #ffffff 0%, #d9dce2 35%, #9ea3ad 75%, #767b86 100%);
+         backdrop-filter:blur(12px) saturate(140%); -webkit-backdrop-filter:blur(12px) saturate(140%);
+         border:2px solid rgba(255,255,255,.95);
+         box-shadow:0 20px 42px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.4),
+                    inset 0 3px 10px rgba(255,255,255,.9), inset 0 -14px 26px rgba(40,44,54,.45), inset 0 0 0 10px rgba(255,255,255,.2); }
+  body.black .hub { background:radial-gradient(circle at 50% 30%, #ffffff, #d4d8df 75%); border-color:rgba(255,255,255,.95);
+         box-shadow:0 8px 20px rgba(0,0,0,.45), inset 0 2px 6px rgba(255,255,255,.9); }
+  body.black .hub small { color:#4a4f5a; }
+  body.black .hub b { color:#ff3d63; }
+  body.black .lab span { color:#3a3f4a; text-shadow:0 1px 0 rgba(255,255,255,.4); }
+  body.black .lab.active span { color:#c0163c; }
+  body.black ::-webkit-scrollbar-thumb { background:#3a3a3a; }
+  body.black .pane { background:linear-gradient(180deg,#4a4e58 0%,#33363e 100%); border-color:#5a5f6b; }
+  body.black #empty { background:linear-gradient(180deg,#4a4e58 0%,#33363e 100%); border-color:#5a5f6b; }
+  body.black .panel { background:linear-gradient(180deg,#3d414b 0%,#2b2e36 100%); border-left-color:#5a5f6b; }
+  body.black .panel .hist, body.black .panel .tile, body.black .panel .btn { box-shadow:none; }
+
+  /* ---------- colour swatches and the Colour Mix panel (slides in from the left) ---------- */
+  .sw { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:middle;
+        box-shadow:0 0 0 1px rgba(255,255,255,.7), 0 1px 2px rgba(0,0,0,.2); }
+  #mixPanel, #maskPanel, #expandPanel { position:fixed; top:54px; bottom:30px; left:0; width:300px; z-index:15; background:var(--surface);
+              backdrop-filter:var(--glass); -webkit-backdrop-filter:var(--glass);
+              border-right:1px solid var(--border); box-shadow:12px 0 40px rgba(70,40,60,.18);
+              transform:translateX(-105%); transition:transform .35s cubic-bezier(.22,1,.36,1); display:flex; flex-direction:column; }
+  #mixPanel.open, #maskPanel.open, #expandPanel.open { transform:translateX(0); }
+  #maskPanel .dbody { padding-top:6px; }
+  .fld-in { width:100%; background:#fff; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font:600 13px "Segoe UI Variable","Segoe UI",sans-serif; outline:none; user-select:text; }
+  #mixPanel .dbody { padding-top:6px; }
+  .mixname { display:flex; align-items:center; gap:10px; margin:6px 4px 18px; font-weight:700; font-size:14px; }
+  .mixname .sw { width:26px; height:26px; margin:0; }
+  .mixrow { padding:6px 4px 0; }
+  #tgtBtn.on { background:linear-gradient(#fdeef2,#f7d6df); border-color:var(--accent); color:var(--accent2); }
+  .mxtabs { display:flex; gap:4px; margin:4px 0 10px; }
+  .mxtab { flex:1; height:32px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.4)); backdrop-filter:blur(10px); border:1.5px solid rgba(255,255,255,.95); color:var(--muted); }
+  .mxtab.on { color:#fff; border-color:transparent; background:linear-gradient(180deg,#c81f4a,var(--accent2)); box-shadow:0 4px 10px rgba(179,23,61,.3); }
+  .mxrow { padding:6px 6px 10px; border-radius:12px; }
+  .mxrow.cur { background:rgba(179,23,61,.06); }
+  .mxrow input[type=range] { height:6px; }
+
+
+  /* Masking panel: black, with a slightly lighter grey at the bottom */
+  #maskPanel { --text:#f2f2f2; --muted:#9a9a9a; --border:#2a2a2a; --accent2:#ff5c7a;
+               background:linear-gradient(180deg,#050505 0%,#050505 72%,#2b2b2b 100%); backdrop-filter:none; -webkit-backdrop-filter:none; }
+  #maskPanel .btn { background:#1a1a1a; color:#f2f2f2; border:1px solid #3a3a3a; box-shadow:none; }
+  #maskPanel .btn:hover { background:#242424; border-color:#555; box-shadow:none; }
+  #maskPanel .btn.primary { background:linear-gradient(180deg,#c81f4a,#7e0f2b); border-color:transparent; color:#fff; }
+  #maskPanel .mxtab { background:#1a1a1a; border:1px solid #3a3a3a; color:#9a9a9a; box-shadow:none; }
+  #maskPanel .mxtab.on { background:linear-gradient(180deg,#c81f4a,#7e0f2b); color:#fff; border-color:transparent; }
+  #maskPanel .fld-in { background:#111; color:#f2f2f2; border:1px solid #3a3a3a; }
+  #maskPanel .fh { color:#f2f2f2; }
+  #maskPanel input[type=range] { background:#2e2e2e; }
+
+  /* Right panel (histogram, tune wheel, buttons): black */
+  .panel { --text:#f2f2f2; --muted:#9a9a9a; --border:#2a2a2a; --accent2:#ff5c7a; background:#050505;
+           backdrop-filter:none; -webkit-backdrop-filter:none; border-left:1px solid #2a2a2a; box-shadow:none; }
+  .panel .ptitle { color:#ff3d63; }
+  .panel .hist { background:#0c0c0c; border-color:#2a2a2a; }
+  .panel .dimrow b { color:#f2f2f2; }
+  .panel .btn { background:#1a1a1a; color:#f2f2f2; border:1px solid #3a3a3a; box-shadow:none; }
+  .panel .btn:hover { background:#242424; border-color:#555; box-shadow:none; transform:none; }
+  .panel .hint, .panel .note, .panel .dhint { color:#9a9a9a; }
+  /* keys such as Space: pink with white text on every panel */
+  kbd { background:linear-gradient(180deg,#c81f4a,#7e0f2b); color:#ffffff; border:1px solid rgba(255,255,255,.35);
+        box-shadow:0 1px 3px rgba(80,0,20,.35); }
+  /* any button that is white must have dark text, and any dark button light text */
+  .btn:not(.primary):not(.on) { color:var(--text); }
+  .panel .btn.primary, #maskPanel .btn.primary { color:#fff; }
+  /* Expand panel: black, with a slightly lighter grey at the bottom */
+  #expandPanel { --text:#f2f2f2; --muted:#9a9a9a; --border:#2a2a2a; --accent2:#ff5c7a;
+               background:linear-gradient(180deg,#050505 0%,#050505 72%,#2b2b2b 100%); backdrop-filter:none; -webkit-backdrop-filter:none; }
+  #expandPanel .btn { background:#1a1a1a; color:#f2f2f2; border:1px solid #3a3a3a; box-shadow:none; }
+  #expandPanel .btn:hover { background:#242424; border-color:#555; box-shadow:none; }
+  #expandPanel .btn.primary { background:linear-gradient(180deg,#c81f4a,#7e0f2b); border-color:transparent; color:#fff; }
+  #expandPanel .mxtab { background:#1a1a1a; border:1px solid #3a3a3a; color:#9a9a9a; box-shadow:none; }
+  #expandPanel .mxtab.on { background:linear-gradient(180deg,#c81f4a,#7e0f2b); color:#fff; border-color:transparent; }
+  #expandPanel .fld-in { background:#111; color:#f2f2f2; border:1px solid #3a3a3a; }
+  #expandPanel .fh { color:#f2f2f2; }
+  #expandPanel input[type=range] { background:#2e2e2e; }
+
+  #expandPanel { position:fixed; top:54px; bottom:30px; left:0; width:300px; z-index:15; background:var(--surface); border-right:1px solid var(--border); transform:translateX(-105%); transition:transform .35s cubic-bezier(.22,1,.36,1); display:flex; flex-direction:column; }
+  #expandPanel.open { transform:translateX(0); }
+  #expandPanel .dbody { padding-top:6px; }
+
+  /* ===== Right tune panel (.panel): day = light, night = black ===== */
+  .panel { background:#f6f1f4; color:#2b1d24; border-left:1px solid #e2d6dc; }
+  .panel .ptitle { color:#b0173d; }
+  .panel .hist { background:#ffffff; border:1px solid #e2d6dc; }
+  .panel .dimrow b { color:#2b1d24; }
+  .panel .btn:not(.primary) { background:#ffffff; color:#2b1d24; border:1px solid #d9cdd3; box-shadow:none; }
+  .panel .hint, .panel .note, .panel .dhint { color:#7a6a72; }
+  body.black .panel { background:#000000; color:#f2f2f2; border-left:1px solid #2a2a2a; }
+  body.black .panel .ptitle { color:#ff5a7a; }
+  body.black .panel .hist { background:#0a0a0a; border:1px solid #2a2a2a; }
+  body.black .panel .dimrow b { color:#ececf1; }
+  body.black .panel .btn:not(.primary) { background:#141414; color:#f2f2f2; border:1px solid #333; box-shadow:none; }
+  body.black .panel .hint, body.black .panel .note, body.black .panel .dhint { color:#9a9aa6; }
+
+  /* ===== Tools drawer (#drawer): day = white, night = black ===== */
+  #drawer { background:#ffffff; color:#2b1d24; border-right:1px solid #e2d6dc; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  #drawer .tile { background:#ffffff; color:#2b1d24; border:1px solid #d9cdd3; }
+  body.black #drawer { background:#000000; color:#ececf1; border-right:1px solid #2c2c35; }
+  body.black #drawer .tile { background:#111114; color:#ececf1; border:1px solid #2c2c35; }
+  body.black #drawer .grp header { color:#ff5a7a; }
+  .ai-box { background:#0a0a0a; color:#f2f2f2; border:1px solid #2a2a2a; border-radius:16px; padding:22px; width:380px; max-width:92vw; box-shadow:0 20px 50px rgba(0,0,0,.6); }
+  .ai-box h3 { margin:0 0 8px; color:#ff5a7a; font-size:15px; }
+  .ai-box p { color:#9a9a9a; font-size:12px; line-height:1.5; margin:0 0 12px; }
+  .ai-lbl { display:block; font-size:12px; color:#f2f2f2; margin:10px 0 4px; font-weight:600; }
+
+  /* night mode: every text box and number box dark with light text (AI settings, Resize, Masking, Expand) */
+  body.black input[type=text], body.black input[type=password], body.black input[type=number], body.black .fld-in,
+  body.black select, body.black #resizePanel input[type=number], body.black #resizePanel select {
+    background:#141414; color:#f2f2f2; border:1px solid #3a3a3a; }
+  body.black input::placeholder { color:#7a7a7a; }
+  body.black select option { background:#141414; color:#f2f2f2; }
+
+  /* day mode: Masking and Expand side panels are white with dark text (night mode keeps them black) */
+  body:not(.black) #maskPanel, body:not(.black) #expandPanel {
+    --text:#2b1d24; --muted:#7a6a72; --border:#e2d6dc; --accent2:#b0173d;
+    background:#ffffff; color:#2b1d24; border-right:1px solid #e2d6dc; }
+  body:not(.black) #maskPanel .btn:not(.primary), body:not(.black) #expandPanel .btn:not(.primary) {
+    background:#ffffff; color:#2b1d24; border:1px solid #d9cdd3; box-shadow:none; }
+  body:not(.black) #maskPanel .btn:not(.primary):hover, body:not(.black) #expandPanel .btn:not(.primary):hover {
+    background:#f6f1f4; border-color:#c9bcc4; box-shadow:none; }
+  body:not(.black) #maskPanel .mxtab:not(.on), body:not(.black) #expandPanel .mxtab:not(.on) {
+    background:#ffffff; color:#7a6a72; border:1px solid #d9cdd3; box-shadow:none; }
+  body:not(.black) #maskPanel .fld-in, body:not(.black) #expandPanel .fld-in {
+    background:#ffffff; color:#2b1d24; border:1px solid #d9cdd3; }
+  body:not(.black) #maskPanel .fh, body:not(.black) #expandPanel .fh { color:#2b1d24; }
+  body:not(.black) #maskPanel input[type=range], body:not(.black) #expandPanel input[type=range] { background:#dcdfe7; }
+  body:not(.black) #maskPanel .btn.primary, body:not(.black) #expandPanel .btn.primary { color:#ffffff; }
+  .pg-box { background:#ffffff; color:#2b1d24; border:1px solid #e2d6dc; border-radius:16px; padding:22px; width:400px; max-width:92vw; box-shadow:0 20px 50px rgba(70,40,60,.25); }
+  .pg-box h3 { margin:0 0 8px; color:#b0173d; font-size:15px; }
+  .pg-box p { color:#5a4a52; font-size:12px; line-height:1.5; margin:0 0 12px; }
+  .pg-lbl { display:block; font-size:12px; font-weight:600; margin:10px 0 4px; }
+  .pg-note { font-size:11.5px; color:#7a6a72; margin-top:8px; line-height:1.5; }
+  body.black .pg-box { background:#0a0a0a; color:#f2f2f2; border-color:#2a2a2a; }
+  body.black .pg-box h3 { color:#ff5a7a; }
+  body.black .pg-box p, body.black .pg-note { color:#9a9a9a; }
 </style>
 </head>
 <body>
@@ -206,6 +380,7 @@
   <div class="sep"></div>
   <button class="btn" onclick="openImg()" title="Open (Ctrl+O)"><span data-i="open"></span>Open</button>
   <button class="btn" onclick="saveImg()" title="Save (Ctrl+S)"><span data-i="save"></span>Save</button>
+  <label class="qbox" title="Quality used by Save for JPG, WEBP and HEIC (10-100)">Quality<input type="number" id="saveQ" min="10" max="100" value="90" onchange="saveQuality()"></label>
   <div class="sep"></div>
   <button class="btn icon" onclick="hist(eel.undo)" title="Undo (Ctrl+Z)" data-i="undo"></button>
   <button class="btn icon" onclick="hist(eel.redo)" title="Redo (Ctrl+Y)" data-i="redo"></button>
@@ -213,6 +388,7 @@
   <div class="spacer"></div>
   <button class="btn" id="cmpBtn" title="Hold to compare with the original (Space)"
           onpointerdown="peekOn()" onpointerup="peekOff()" onpointerleave="peekOff()"><span data-i="eye"></span>Hold to compare</button>
+  <button class="btn icon" id="themeBtn" onclick="toggleTheme()" title="Switch between light and black theme">&#9790;</button>
   <div class="zoom">
     <button class="btn icon" onclick="zoomBy(1/1.25)" title="Zoom out (-)" data-i="minus"></button>
     <span id="zlabel">Fit</span>
@@ -226,6 +402,107 @@
   <div class="dhead"><b>Editing Tools</b><button class="btn icon" onclick="closeDrawer()" title="Close" data-i="close"></button></div>
   <div class="dbody" id="tools"></div>
 </aside>
+
+<!-- Color Mix panel (Lightroom-style): slides in from the left when the Colour Mix tool is open -->
+<aside id="mixPanel">
+  <div class="dhead"><b>Color Mix</b><button class="btn icon" onclick="closeMix()" title="Close" data-i="close"></button></div>
+  <div class="dbody">
+    <div class="mxtabs">
+      <button class="mxtab on" onclick="setTab(0)">Hue</button>
+      <button class="mxtab" onclick="setTab(1)">Saturation</button>
+      <button class="mxtab" onclick="setTab(2)">Luminance</button>
+    </div>
+    <button class="btn" id="tgtBtn" onclick="toggleTargeted()" style="width:100%;margin-bottom:8px" title="Drag on the picture to change the colour you click"><span data-i="eye"></span>Targeted adjustment</button>
+    <div class="hint" id="mixHint">Pick a colour on the wheel. Turn on Targeted adjustment to drag on the picture instead.</div>
+    <div id="mixRows"></div>
+  </div>
+</aside>
+
+<!-- Masking panel: paint an area, adjust only that area, or expand the picture's edges -->
+<aside id="maskPanel">
+  <div class="dhead"><b>Masking</b><button class="btn icon" onclick="closeMask()" title="Close" data-i="close"></button></div>
+  <div class="dbody">
+    <div class="hint">Paint over the area to change, then adjust it. With no paint, the whole picture changes.</div>
+    <div class="mxtabs">
+      <button class="mxtab on" id="mkPaint" onclick="setMaskMode('paint')">Paint</button>
+      <button class="mxtab" id="mkErase" onclick="setMaskMode('erase')">Erase</button>
+    </div>
+    <div class="mixrow"><div class="slrow"><span>Brush size</span><b id="brush_v">60</b></div>
+      <input type="range" id="brushSize" min="6" max="200" value="60" oninput="$('brush_v').textContent=this.value"></div>
+    <button class="btn" onclick="clearMask()" style="width:100%;margin:8px 0 12px">Clear mask</button>
+    <div class="mixrow"><div class="slrow"><span>Exposure</span><b id="lcExp_v">0</b></div>
+      <input type="range" id="lcExp" min="-100" max="100" value="0" oninput="$('lcExp_v').textContent=this.value"></div>
+    <div class="mixrow"><div class="slrow"><span>Saturation</span><b id="lcSat_v">0</b></div>
+      <input type="range" id="lcSat" min="-100" max="100" value="0" oninput="$('lcSat_v').textContent=this.value"></div>
+    <div class="mixrow"><div class="slrow"><span>Warmth</span><b id="lcWarm_v">0</b></div>
+      <input type="range" id="lcWarm" min="-100" max="100" value="0" oninput="$('lcWarm_v').textContent=this.value"></div>
+    <button class="btn primary" onclick="applyLocal()" style="width:100%;margin:10px 0 16px">Apply to selected area</button>
+    <div class="hint" style="margin-top:12px">Remove: paint over a spot, then press Remove. It works best on small spots and plain areas. It is a smooth fill, not AI, so large people in busy scenes can look smudgy.</div>
+    <div class="fld" style="margin:8px 0 6px"><input class="fld-in" id="aiText" type="text" placeholder="Optional: what should appear there?"></div>
+    <button class="btn primary" onclick="applyAIFill()" style="width:100%;margin-bottom:6px">Generative fill (AI)</button>
+    <button class="btn primary" onclick="applyRemove()" style="width:100%;margin:0 0 6px">Remove painted area (offline)</button>
+    <button class="btn" onclick="openAI()" style="width:100%;margin-bottom:6px">AI settings</button>
+  </div>
+</aside>
+
+<!-- Expand panel: separate feature with live preview -->
+<aside id="expandPanel">
+  <div class="dhead"><b>Expand</b><button class="btn icon" onclick="closeExpand()" title="Close" data-i="close"></button></div>
+  <div class="dbody">
+    <div class="hint">Drag a slider to add pixels to that side. The picture updates as you move it.</div>
+    <div class="mixrow"><div class="slrow"><span>Left</span><b id="ex_l_v">0</b></div>
+      <input type="range" id="ex_l" min="0" max="1000" value="0" oninput="expChanged()"></div>
+    <div class="mixrow"><div class="slrow"><span>Right</span><b id="ex_r_v">0</b></div>
+      <input type="range" id="ex_r" min="0" max="1000" value="0" oninput="expChanged()"></div>
+    <div class="mixrow"><div class="slrow"><span>Top</span><b id="ex_t_v">0</b></div>
+      <input type="range" id="ex_t" min="0" max="1000" value="0" oninput="expChanged()"></div>
+    <div class="mixrow"><div class="slrow"><span>Bottom</span><b id="ex_b_v">0</b></div>
+      <input type="range" id="ex_b" min="0" max="1000" value="0" oninput="expChanged()"></div>
+    <div class="hint" id="expInfo">Move a slider to see the result.</div>
+    <button class="btn primary" onclick="applyExpand()" style="width:100%;margin:12px 0 6px">Apply expand</button>
+    <div class="fld" style="margin:10px 0 6px"><input class="fld-in" id="aiExpandText" type="text" placeholder="Optional: what should the new area show?"></div>
+    <button class="btn primary" onclick="applyAIExpand()" style="width:100%;margin-bottom:6px">Generate expand (AI)</button>
+    <button class="btn" onclick="resetExpand()" style="width:100%;margin-bottom:6px">Reset</button>
+    <button class="btn" onclick="openAI()" style="width:100%;margin-bottom:12px">AI settings</button>
+    <div class="hint">Expand copies and softens the picture's edge pixels. It does not add new objects like Lightroom's AI Generative Expand.</div>
+  </div>
+</aside>
+
+<!-- AI settings: the user's own Gemini API key, saved only on this computer -->
+<div id="aiModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:60">
+  <div class="ai-box">
+    <h3>AI settings</h3>
+    <p>Paste your Google Gemini API key (create one free at aistudio.google.com). It is saved only on this computer. The picture is sent to Google when you use Generative fill or AI expand.</p>
+    <label class="ai-lbl">API key</label>
+    <input class="fld-in" id="aiKey" type="password" placeholder="Paste API key">
+    <label class="ai-lbl">Model</label>
+    <input class="fld-in" id="aiModel" type="text">
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn primary" onclick="saveAI()" style="flex:1">Save</button>
+      <button class="btn" onclick="closeAI()" style="flex:1">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Protect from AI editing -->
+<div id="protectModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,30,.35);z-index:60">
+  <div class="pg-box">
+    <h3>Protect from AI editing</h3>
+    <p>Adds a small change to the picture that is hard to see. It makes AI editing tools produce a wrong result from this picture. It is not a guarantee. Save the result as PNG, because JPEG can weaken it.</p>
+    <label class="pg-lbl">Strength</label>
+    <select class="fld-in" id="pgStrength">
+      <option value="light">Light (fastest, weakest)</option>
+      <option value="medium" selected>Medium (balanced)</option>
+      <option value="strong">Strong (slowest, strongest, most visible change)</option>
+    </select>
+    <p class="pg-note">Needs torch and diffusers (see PROTECT_SETUP.txt). On a CPU, Strong can take 20 minutes or more; progress is shown in the terminal window. On an NVIDIA GPU it takes a few minutes. The first run downloads about 335 MB.</p>
+    <div id="pgStatus" class="pg-note"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn primary" id="pgRun" onclick="runProtect()" style="flex:1">Protect picture</button>
+      <button class="btn" onclick="closeProtect()" style="flex:1">Close</button>
+    </div>
+  </div>
+</div>
 
 <main>
   <div class="stage-wrap" id="stagewrap">
@@ -325,6 +602,7 @@
       <div class="slrow"><span id="toolSlLabel">Strength</span><b id="toolSlVal">0</b></div>
       <input type="range" id="toolSl" min="0" max="100" value="50" oninput="onToolSlider()">
     </div>
+    <div id="levelsRow" style="display:none"></div>
     <div class="btnrow" id="toolBtns" style="display:none">
       <div id="toolInfo">&mdash;</div>
       <button class="btn primary" onclick="applyTool()">Apply</button>
@@ -333,8 +611,8 @@
     </div>
     <div class="btnrow" id="convBtns" style="display:none">
       <div id="convInfo">&mdash;</div>
-      <button class="btn primary" onclick="convSaveAs()">Save as...</button>
-      <button class="btn" onclick="convBatch()">Convert many files...</button>
+      <button class="btn primary" onclick="convApply()">Convert image (in editor)</button>
+      <button class="btn" onclick="convSaveAs()">Save as... (to PC)</button>
       <button class="btn" onclick="cancelTool()">Close</button>
     </div>
     <div class="hint" id="toolHint" style="display:none">Rotate the wheel to change the option<br><kbd>Enter</kbd> apply &nbsp;&middot;&nbsp; <kbd>Esc</kbd> close &nbsp;&middot;&nbsp; hold <kbd>Space</kbd> to compare</div>
@@ -355,6 +633,7 @@
 const $ = id => document.getElementById(id);
 let hasImage = false, zoom = 1, peek = false, cropping = false, tool = null, keepMode = false;
 let original = null, processed = null, previewing = null;
+let dirty = false;                                     // the picture has changes that were not saved
 const PAD = 30;
 
 /* ---------- icons ---------- */
@@ -379,8 +658,8 @@ document.querySelectorAll("[data-i]").forEach(el => {
 
 /* ---------- tools drawer ---------- */
 const GROUPS = [
-  { title:"Basic DIP", run:k => startTool(k),
-    items:[["◐","Grayscale","grayscale"],["◧","Black & White","threshold"],["◑","Negative","negative"],["◢","Contrast Stretch","contrast"],["▤","RGB Channels","channels"]] },
+  { title:"Basic DIP", run:k => k === "auto_colour" ? autoColour() : k === "masking" ? openMask() : k === "expand" ? openExpand() : k === "protect" ? openProtect() : startTool(k),
+    items:[["◐","Grayscale","grayscale"],["◧","Black & White","threshold"],["◑","Negative","negative"],["◢","Contrast Stretch","contrast"],["⬚","Masking","masking"],["⤢","Expand","expand"],["◉","Protect from AI","protect"],["◎","Auto Colour","auto_colour"],["▤","RGB Channels","channels"],["≋","RGB Levels","levels"],["◔","Colour Balance","colour"]] },
   { title:"Transform", run:a => a === "crop" ? startCrop() : startTool(a),
     items:[["✂","Custom Crop","crop"],["⤡","Resize","resize"],["↻","Rotate","rotate"],["⇆","Flip","flip"]] },
   { title:"Looks & Details", run:k => startTool(k),
@@ -389,6 +668,8 @@ const GROUPS = [
     items:[["⇄","Convert Format","convert"]] },
   { title:"Image Analysis", run:k => k === "hist" ? showHist() : showProfile(),
     items:[["▥","Show Histogram","hist"],["∿","Image Profile","profile"]] },
+  { title:"Digital Image Processing", run:k => startLab(k),
+    items:[["⌁","Edge Detection","edge"],["▦","Spatial Filtering","kernel"],["⌇","Intensity Transforms","intensity"],["∿","Noise & MSE / PSNR","noise"],["◉","Frequency Domain","frequency"],["▩","Morphology","morphology"],["⇌","Histogram Matching","match"],["◍","HSV / YCbCr / Lab","colors"],["↗","Resize Interpolation","resize_interp"],["◫","K-means Quantization","quantize"]] },
 ];
 GROUPS.forEach((g, gi) => {
   const sec = document.createElement("section"); sec.className = "grp"; sec.style.animationDelay = (0.08 + gi * 0.07) + "s";
@@ -403,7 +684,7 @@ GROUPS.forEach((g, gi) => {
   sec.querySelector("header").onclick = () => sec.classList.toggle("closed");
   $("tools").appendChild(sec);
 });
-function openDrawer() { $("drawer").classList.add("open"); $("toolsBtn").classList.add("on"); }
+function openDrawer() { closeMix(); $("drawer").classList.add("open"); $("toolsBtn").classList.add("on"); }
 function closeDrawer() { $("drawer").classList.remove("open"); $("toolsBtn").classList.remove("on"); }
 function toggleDrawer() { $("drawer").classList.contains("open") ? closeDrawer() : openDrawer(); }
 $("stagewrap").addEventListener("pointerdown", () => closeDrawer());
@@ -430,7 +711,8 @@ function showPanels(mode) {
   show("valrow", tune); show("tuneBtns", tune, "flex"); show("tuneHint", tune);
   show("cropBtns", crop, "flex"); show("cropHint", crop);
   show("toolBtns", tl, "flex"); show("convBtns", cv, "flex"); show("toolHint", tl || cv);
-  if (!tl && !cv) show("toolRow", false);          // the slider row is shown by applyToolSlider()
+  if (!tl && !cv) show("toolRow", false);
+  show("levelsRow", tl && tool === "levels");          // the slider row is shown by applyToolSlider()
 }
 function buildWheel(mode, def) {
   wheel = mode; const w = def || WHEELS[mode]; curDef = w;
@@ -467,6 +749,11 @@ function refreshHub() {
     $("hubName").textContent = n;
     hv.textContent = (v > 0 ? "+" : "") + v; hv.style.fontSize = "26px";
     $("val").value = v; paintVal();
+  } else if (wheel === "convert") {
+    // the centre shows the format of the picture now, not the format picked on the wheel
+    $("hubName").textContent = "Picture is";
+    hv.textContent = currentFmt || "-";
+    hv.style.fontSize = (currentFmt || "-").length > 4 ? "17px" : "26px";
   } else {
     $("hubName").textContent = wheel === "crop" ? "Aspect" : ((curDef && curDef.hub) || "Option");
     hv.textContent = hubText;
@@ -602,15 +889,202 @@ $("stage").addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault();
 /* ---------- helpers ---------- */
 function status(t) { if (t) $("status").textContent = t; }
 function toast(msg, type = "") {
-  const t = document.createElement("div"); t.className = "toast " + type; t.textContent = msg; $("toasts").appendChild(t);
+  const box = $("toasts");
+  [...box.querySelectorAll(".toast")].forEach(old => { if (old.textContent === msg) old.remove(); });   // same message: no duplicate box
+  while (box.children.length >= 3) box.firstElementChild.remove();                                      // at most 3 on screen
+  const t = document.createElement("div"); t.className = "toast " + type; t.textContent = msg; box.appendChild(t);
   setTimeout(() => t.classList.add("out"), 2600); setTimeout(() => t.remove(), 3000);
+}
+/* ---------- Masking: paint an area on the picture, then adjust only that area; Expand adds edge pixels ---------- */
+let maskCv = null, maskCtx = null, maskMode = "paint", maskDrawing = false, maskLast = null;
+function ensureMask() {
+  const im = $("img"), w = im.naturalWidth, h = im.naturalHeight;
+  if (!w) return false;
+  if (!maskCv || maskCv.width !== w || maskCv.height !== h) {
+    if (maskCv) maskCv.remove();
+    maskCv = document.createElement("canvas");
+    maskCv.width = w; maskCv.height = h;
+    maskCv.style.cssText = "position:fixed;z-index:12;opacity:.55;display:none;cursor:crosshair;touch-action:none";
+    document.body.appendChild(maskCv);
+    maskCtx = maskCv.getContext("2d");
+    maskCv.addEventListener("pointerdown", e => { maskDrawing = true; maskLast = maskPt(e); paintMask(maskLast, maskLast); maskCv.setPointerCapture(e.pointerId); });
+    maskCv.addEventListener("pointermove", e => { if (!maskDrawing) return; const p = maskPt(e); paintMask(maskLast, p); maskLast = p; });
+    maskCv.addEventListener("pointerup", () => { maskDrawing = false; });
+  }
+  return true;
+}
+function placeMask() {
+  if (!maskCv) return;
+  const r = $("img").getBoundingClientRect();
+  maskCv.style.left = r.left + "px"; maskCv.style.top = r.top + "px";
+  maskCv.style.width = r.width + "px"; maskCv.style.height = r.height + "px";
+}
+function maskPt(e) {
+  const r = maskCv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * maskCv.width / r.width, y: (e.clientY - r.top) * maskCv.height / r.height };
+}
+function paintMask(a, b) {
+  const scale = maskCv.width / maskCv.getBoundingClientRect().width;
+  const radius = Math.max(1, (+$("brushSize").value) / 2 * scale);
+  const ctx = maskCtx;
+  ctx.save();
+  ctx.globalCompositeOperation = maskMode === "erase" ? "destination-out" : "source-over";
+  ctx.fillStyle = "#ff2d55"; ctx.strokeStyle = "#ff2d55";
+  ctx.lineWidth = radius * 2; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  ctx.beginPath(); ctx.arc(b.x, b.y, radius, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function setMaskMode(m) {
+  maskMode = m;
+  $("mkPaint").classList.toggle("on", m === "paint");
+  $("mkErase").classList.toggle("on", m === "erase");
+}
+function clearMask() { if (maskCtx) maskCtx.clearRect(0, 0, maskCv.width, maskCv.height); }
+function openMask() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  closeDrawer();
+  if (!ensureMask()) return toast("The picture is still loading.", "err");
+  placeMask();
+  maskCv.style.display = "block"; maskCv.style.pointerEvents = "auto";
+  $("maskPanel").classList.add("open");
+  window.addEventListener("resize", placeMask);
+  $("view").addEventListener("scroll", placeMask);
+}
+function closeMask() {
+  $("maskPanel").classList.remove("open");
+  if (maskCv) { maskCv.style.display = "none"; maskCv.style.pointerEvents = "none"; }
+}
+async function applyLocal() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  const url = maskCv ? maskCv.toDataURL("image/png") : "";
+  keepMode = true; handle(await run(() => eel.local_apply(url, +$("lcExp").value, +$("lcSat").value, +$("lcWarm").value)())); keepMode = false;
+  ["lcExp", "lcSat", "lcWarm"].forEach(id => { $(id).value = 0; $(id + "_v").textContent = 0; });
+}
+async function applyRemove() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  const url = maskCv ? maskCv.toDataURL("image/png") : "";
+  keepMode = true; handle(await run(() => eel.remove_apply(url)())); keepMode = false;
+  clearMask();
+}
+
+/* Expand: its own panel. Sliders show the result live; Apply keeps the panel open. */
+let expBusy = false, expPending = false;
+const EX_IDS = ["ex_l", "ex_r", "ex_t", "ex_b"];
+function expVals() { return EX_IDS.map(id => +$(id).value); }
+function openExpand() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  closeDrawer(); closeMask();
+  $("expandPanel").classList.add("open");
+  expRefresh();
+}
+function closeExpand() {
+  $("expandPanel").classList.remove("open");
+  previewing = null; expPending = false;
+  render();
+}
+function expChanged() {
+  EX_IDS.forEach(id => $(id + "_v").textContent = $(id).value);
+  expRefresh();
+}
+async function expRefresh() {
+  if (!hasImage || !$("expandPanel").classList.contains("open")) return;
+  if (expBusy) { expPending = true; return; }
+  expBusy = true;
+  try {
+    do {
+      expPending = false;
+      const v = expVals();
+      if (v.every(x => x === 0)) {
+        previewing = null; render(); $("expInfo").textContent = "Move a slider to see the result.";
+      } else {
+        const r = await eel.expand_preview(v[0], v[1], v[2], v[3])();
+        if (!$("expandPanel").classList.contains("open")) break;
+        if (r && r.preview) { previewing = r.preview; $("expInfo").textContent = r.info; render(); }
+        else if (r && r.error) $("expInfo").textContent = r.error;
+      }
+    } while (expPending);
+  } finally { expBusy = false; }
+}
+async function applyExpand() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  const v = expVals();
+  if (v.every(x => x === 0)) return toast("Move a slider first.", "err");
+  previewing = null;
+  keepMode = true; handle(await run(() => eel.expand_apply(v[0], v[1], v[2], v[3])())); keepMode = false;
+  resetExpand(false);
+  $("expInfo").textContent = "Applied. Move the sliders again to expand more.";
+}
+function resetExpand(redraw = true) {
+  EX_IDS.forEach(id => { $(id).value = 0; $(id + "_v").textContent = 0; });
+  previewing = null;
+  if (redraw) { $("expInfo").textContent = "Move a slider to see the result."; render(); }
+}
+
+/* Protect from AI editing: runs PhotoGuard's encoder attack on the current picture */
+function openProtect() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  closeDrawer();
+  $("pgStatus").textContent = "";
+  $("protectModal").style.display = "flex";
+}
+function closeProtect() { $("protectModal").style.display = "none"; }
+async function runProtect() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  $("pgStatus").textContent = "Working... this can take a minute or two on CPU.";
+  $("pgRun").disabled = true;
+  keepMode = true;
+  try {
+    handle(await run(() => eel.protect_apply($("pgStrength").value)()));
+  } finally { keepMode = false; $("pgRun").disabled = false; }
+  $("pgStatus").textContent = "";
+  closeProtect();
+}
+
+/* AI: generative fill and generative expand (needs the user's own Gemini API key) */
+async function openAI() {
+  const st = await eel.ai_get_settings()();
+  $("aiKey").value = st.key || ""; $("aiModel").value = st.model || "gemini-2.5-flash-image";
+  $("aiModal").style.display = "flex";
+}
+function closeAI() { $("aiModal").style.display = "none"; }
+async function saveAI() {
+  const r = await eel.ai_save_settings($("aiKey").value, $("aiModel").value)();
+  toast(r.status || "Saved.", "ok");
+  closeAI();
+}
+async function applyAIFill() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  if (!maskCv) return toast("Paint over the area first.", "err");
+  const url = maskCv.toDataURL("image/png");
+  keepMode = true; handle(await run(() => eel.ai_fill(url, $("aiText").value)())); keepMode = false;
+  clearMask();
+}
+async function applyAIExpand() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  const v = expVals();
+  if (v.every(x => x === 0)) return toast("Move a slider first.", "err");
+  previewing = null;
+  keepMode = true; handle(await run(() => eel.ai_expand(v[0], v[1], v[2], v[3], $("aiExpandText").value)())); keepMode = false;
+  resetExpand(false);
+  $("expInfo").textContent = "AI expand applied.";
+}
+
+/* Auto Colour: one click, no settings; it can be undone with Ctrl+Z */
+async function autoColour() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  closeDrawer(); resetSliders();
+  keepMode = true; handle(await run(() => eel.auto_colour()())); keepMode = false;
 }
 async function run(fn) {
   const t = setTimeout(() => $("busy").classList.add("on"), 150);
   try { return await fn(); } finally { clearTimeout(t); $("busy").classList.remove("on"); }
 }
+let currentFmt = "";                                   // the format of the picture in the editor
 function handle(r) {
   if (!r || r.cancelled) return;
+  if (r.dirty !== undefined) dirty = r.dirty;
+  if (r.fmt !== undefined && r.fmt !== "") { currentFmt = r.fmt; if (wheel === "convert") refreshHub(); }
   if (r.error) { status(r.error); toast(r.error, "err"); return; }
   if (r.original) { original = r.original; zoom = 1; zlabel(); }
   if (r.processed) {
@@ -625,15 +1099,25 @@ function handle(r) {
   if (r.status && /^(Saved|Converted)/.test(r.status)) toast(r.status, "ok");
 }
 async function call(fn, arg) { handle(await run(() => arg === undefined ? fn()() : fn(arg)())); }
-async function openImg() { handle(await eel.pick_open()()); }
+function confirmDiscard() { return !dirty || confirm("This picture has changes that are not saved.\nOpen another picture and lose them?"); }
+async function openImg() { if (confirmDiscard()) handle(await eel.pick_open()()); }
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 function pendingEdit() {                                  // something on screen that is not part of the picture yet
   if (tool && tool !== "convert" && tool !== "resize" && previewing) return "the preview of " + TOOLS[tool].title.toLowerCase();
   if (cropping && (cb.x > 0.5 || cb.y > 0.5 || cb.w < imgW - 0.5 || cb.h < imgH - 0.5)) return "the crop box";
   return "";
 }
+function saveQuality() {                                  // 10-100, remembered between sessions
+  const el = $("saveQ"); let q = Math.round(+el.value);
+  if (!(q >= 10)) q = 10; if (q > 100) q = 100;
+  el.value = q;
+  try { localStorage.setItem("dipSaveQ", q); } catch (e) { }
+  return q;
+}
+try { const q = +localStorage.getItem("dipSaveQ"); if (q >= 10 && q <= 100) $("saveQ").value = q; } catch (e) { }
 async function saveImg() {
   const pend = pendingEdit();
-  const r = await run(() => eel.save_image()());          // the spinner stays up while the file is written
+  const r = await run(() => eel.save_image(saveQuality())());          // the spinner stays up while the file is written
   handle(r);
   if (pend && r && r.status) toast(`The saved file does not include ${pend}. Press Apply first to include it.`);
 }
@@ -793,6 +1277,8 @@ const TOOLS = {
   blur:      { title:"BLUR", hub:"Type", items:["Gaussian","Box","Median"],
     slider: o => o === "Median" ? { label:"Size", min:1, max:3, value:1 } : { label:"Radius (px)", min:1, max:20, value:3 } },
   vignette:  { title:"VIGNETTE", hub:"Style", items:["Dark","Light"], slider:() => ({ label:"Strength %", min:5, max:100, value:35 }) },
+  colour:    { title:"COLOR MIX", hub:"Colour", items:["Red","Orange","Yellow","Green","Aqua","Blue","Purple","Magenta","Skin Tone"], slider:() => null },
+  levels:    { title:"RGB LEVELS", hub:"Channel", items:["RGB","Red","Green","Blue"], slider:() => null },
   convert:   { title:"CONVERT FORMAT", hub:"Format", mode:"convert", hint:"Rotate the wheel to pick the output format",
     items:["PNG","JPG","WEBP","BMP","TIFF","GIF","ICO","PDF","HEIC"],
     slider: o => (o === "JPG" || o === "WEBP" || o === "HEIC") ? { label:"Quality", min:10, max:100, value:90 } : null },
@@ -801,7 +1287,7 @@ const TOOLS = {
 TOOLS.rotate.thumbAmt = { "Any angle": 25 };      // so the 'Any angle' picture is visibly turned
 let toolBusy = false, toolPending = false;
 const toolOpt = () => items[sel];
-const toolAmt = () => $("toolRow").style.display === "none" ? 0 : +$("toolSl").value;
+const toolAmt = () => tool === "colour" ? mixVals() : tool === "levels" ? levelsVals() : ($("toolRow").style.display === "none" ? 0 : +$("toolSl").value);
 
 function paintToolSl() {
   const el = $("toolSl"), p = (el.value - el.min) / (el.max - el.min) * 100;
@@ -819,6 +1305,7 @@ function applyToolSlider() {
 }
 function toolOptionChanged() {
   if (!tool) return;
+  if (tool === "colour") highlightRow(bandIndex(toolOpt()));
   applyToolSlider();
   if (tool === "convert") updateConvInfo(); else runToolPreview();
 }
@@ -836,6 +1323,8 @@ function startTool(key) {
   tool = key; previewing = null; $("toolInfo").textContent = "";
   buildWheel(T.mode || "tool", { title:T.title, hub:T.hub, hint:T.hint || "Rotate the wheel to pick an option", labels:T.items });
   applyToolSlider();
+  if (key === "levels") resetLevels();
+  if (key === "colour") { resetMix(true); openMix(); }
   if (key === "convert") updateConvInfo(); else runToolPreview();
   loadThumbs(key);
 }
@@ -874,20 +1363,164 @@ async function runToolPreview() {
 function resetTool() {                                   // back to the slider's starting value for this option
   if (tool === "resize") return rzInit();
   if (!tool || tool === "convert") return;
+  if (tool === "levels") resetLevels();
+  if (tool === "colour") resetMix(false);
   applyToolSlider(); runToolPreview();
 }
-function endTool() { tool = null; previewing = null; toolPending = false; buildWheel("tune"); render(); }
+/* RGB Levels: input black / midtone / input white, then output black / white, for the chosen channel */
+const LEVELS = [["in_black","Input black",0,254,0],["gamma","Midtone (gamma)",10,300,100],["in_white","Input white",1,255,255],
+                ["out_black","Output black",0,254,0],["out_white","Output white",1,255,255]];
+function buildLevels() {
+  if ($("levelsRow").dataset.built) return;
+  $("levelsRow").innerHTML = LEVELS.map(([k, l, mn, mx]) =>
+    `<div class="valrow"><div class="slrow"><span>${l}</span><b id="lv_${k}_v"></b></div>` +
+    `<input type="range" id="lv_${k}" min="${mn}" max="${mx}" oninput="onLevel('${k}')"></div>`).join("");
+  $("levelsRow").dataset.built = "1";
+}
+function resetLevels() {
+  buildLevels();
+  LEVELS.forEach(([k, , , , v]) => { $("lv_" + k).value = v; paintLv(k); });
+}
+function paintLv(k) {
+  const el = $("lv_" + k), p = (el.value - el.min) / (el.max - el.min) * 100;
+  $("lv_" + k + "_v").textContent = k === "gamma" ? (el.value / 100).toFixed(2) : el.value;
+  el.style.background = `linear-gradient(to right,var(--accent) ${p}%,var(--track) ${p}%)`;
+}
+function onLevel(k) { paintLv(k); if (tool === "levels") runToolPreview(); }
+function levelsVals() {
+  const o = {};
+  LEVELS.forEach(([k]) => { o[k] = k === "gamma" ? (+$("lv_gamma").value / 100) : +$("lv_" + k).value; });
+  return o;
+}
+/* ---------- Color Mix (Lightroom-style): Hue, Saturation and Luminance for 8 colours plus skin ---------- */
+const MIX_BANDS = [["Red",0,30,"#e53935"],["Orange",25,22,"#fb8c00"],["Yellow",55,22,"#fdd835"],["Green",120,45,"#43a047"],
+  ["Aqua",185,22,"#00e5ff"],["Blue",230,30,"#3949ab"],["Purple",275,28,"#8e24aa"],["Magenta",315,25,"#e91e63"],
+  ["Skin Tone",25,30,"#e0ac8a"]];                                   // [name, hue centre, band width, swatch colour]
+const MIXV = [0, 1, 2].map(() => MIX_BANDS.map(() => 0));          // MIXV[tab][band]; tab 0 Hue, 1 Saturation, 2 Luminance
+let mixTab = 0, mixActive = 0, mixTargeted = false, tgtDrag = null;
+const bandIndex = name => MIX_BANDS.findIndex(b => b[0] === name);
+function decorateSwatches() {
+  labelSpans.forEach((sp, i) => { const b = MIX_BANDS[bandIndex(items[i])]; if (b) sp.innerHTML = `<i class="sw" style="background:${b[3]}"></i>${b[0]}`; });
+}
+function trackCss(i) {
+  const c = MIX_BANDS[i][3], n = MIX_BANDS.length;
+  if (mixTab === 1) return `linear-gradient(to right,#5a5a5a,${c})`;
+  if (mixTab === 2) return `linear-gradient(to right,#000,${c},#fff)`;
+  return `linear-gradient(to right,${MIX_BANDS[(i + n - 1) % n][3]},${c},${MIX_BANDS[(i + 1) % n][3]})`;
+}
+function renderMixRows() {                                          // only the colour picked on the wheel is shown
+  const i = mixActive, b = MIX_BANDS[i], v = MIXV[mixTab][i];
+  $("mixRows").innerHTML = `<div class="mxrow cur" id="mxr${i}">` +
+    `<div class="slrow"><span><i class="sw" style="background:${b[3]}"></i>${b[0]}</span><b id="mxv${i}">${v}</b></div>` +
+    `<input type="range" id="mxs${i}" min="-100" max="100" value="${v}" style="background:${trackCss(i)}" oninput="setMix(${i}, this.value)"></div>`;
+}
+function setMix(i, v) {
+  v = Math.max(-100, Math.min(100, Math.round(+v)));
+  MIXV[mixTab][i] = v;
+  const el = $("mxs" + i); if (el) el.value = v;
+  $("mxv" + i).textContent = v;
+  if (tool === "colour") runToolPreview();
+}
+function setTab(t) {
+  mixTab = t;
+  document.querySelectorAll(".mxtab").forEach((btn, j) => btn.classList.toggle("on", j === t));
+  renderMixRows();
+}
+function highlightRow(i) {                                          // show the colour that is now selected
+  if (i < 0) return;
+  mixActive = i;
+  renderMixRows();
+}
+function toggleTargeted() {
+  mixTargeted = !mixTargeted;
+  $("tgtBtn").classList.toggle("on", mixTargeted);
+  $("mixHint").textContent = mixTargeted ? "Drag up to increase or down to decrease the colour you click on the picture."
+                                         : "Turn on Targeted adjustment, then drag up or down on a colour in the picture to change it.";
+}
+function resetMix(all) {
+  MIXV.forEach(t => t.fill(0));
+  if (all) { mixActive = 0; mixTargeted = false; $("tgtBtn").classList.remove("on"); setTab(0); }
+  else renderMixRows();
+  decorateSwatches();
+}
+function mixVals() {
+  return { bands: MIX_BANDS.map((b, i) => ({ name: b[0], centre: b[1], width: b[2], skin: b[0] === "Skin Tone",
+                                              hue: MIXV[0][i], sat: MIXV[1][i], lum: MIXV[2][i] })) };
+}
+function openMix() { $("mixPanel").classList.add("open"); }
+function closeMix() { $("mixPanel").classList.remove("open"); mixTargeted = false; $("tgtBtn").classList.remove("on"); }
+function sampleColour(e) {                                           // average of a 5x5 area under the pointer, in picture pixels
+  const im = $("img");
+  if (!im.naturalWidth) return null;
+  const r = im.getBoundingClientRect();
+  const x = Math.floor((e.clientX - r.left) / r.width * im.naturalWidth);
+  const y = Math.floor((e.clientY - r.top) / r.height * im.naturalHeight);
+  if (x < 0 || y < 0 || x >= im.naturalWidth || y >= im.naturalHeight) return null;
+  const c = document.createElement("canvas");
+  c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const g = c.getContext("2d");
+  g.drawImage(im, 0, 0);
+  const x0 = Math.max(0, Math.min(c.width - 5, x - 2)), y0 = Math.max(0, Math.min(c.height - 5, y - 2));
+  const d = g.getImageData(x0, y0, 5, 5).data;
+  let R = 0, G = 0, B = 0; const n = d.length / 4;
+  for (let i = 0; i < d.length; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; }
+  return [Math.round(R / n), Math.round(G / n), Math.round(B / n)];
+}
+function rgbToHue(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (d < 0.08) return null;                                        // grey or nearly grey
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+}
+function bandAt(hue) {                                              // the colour band (not skin) that covers this hue most
+  let best = -1, bestW = 0;
+  for (let i = 0; i < 8; i++) {
+    const b = MIX_BANDS[i];
+    let d = Math.abs(hue - b[1]); d = Math.min(d, 360 - d);
+    const w = Math.max(0, 1 - d / b[2]);
+    if (w > bestW) { bestW = w; best = i; }
+  }
+  return best;
+}
+$("view").addEventListener("pointerdown", e => {                    // Targeted adjustment: start dragging on a colour
+  if (!mixTargeted || tool !== "colour" || !hasImage) return;
+  const c = sampleColour(e);
+  if (!c) return;
+  e.stopPropagation(); e.preventDefault();
+  const hue = rgbToHue(c[0], c[1], c[2]);
+  if (hue === null) { $("mixHint").textContent = "That spot is grey. Click a coloured spot."; return; }
+  const idx = bandAt(hue);
+  if (idx < 0) return;
+  highlightRow(idx);
+  $("mixHint").textContent = `${MIX_BANDS[idx][0]} selected. Drag up or down to change it.`;
+  tgtDrag = { idx, y: e.clientY, start: MIXV[mixTab][idx] };
+}, true);
+window.addEventListener("pointermove", e => {
+  if (tgtDrag) setMix(tgtDrag.idx, tgtDrag.start + (tgtDrag.y - e.clientY) * 0.5);
+});
+window.addEventListener("pointerup", () => { tgtDrag = null; });
+
+/* theme: dark (default) or black; the choice is remembered when the storage is available */
+function applyTheme(black) { document.body.classList.toggle("black", black); }
+function toggleTheme() {
+  const black = !document.body.classList.contains("black");
+  applyTheme(black);
+  try { localStorage.setItem("dipTheme", black ? "black" : "dark"); } catch (e) { }
+}
+try { applyTheme(localStorage.getItem("dipTheme") === "black"); } catch (e) { }
+function endTool() { closeMix(); tool = null; previewing = null; toolPending = false; buildWheel("tune"); render(); }
 function cancelTool() { endTool(); }
 async function applyTool() {
   if (!tool) return;
-  if (tool === "convert") return convSaveAs();
+  if (tool === "convert") return convApply();
   if (tool === "resize") return applyResize();
   const key = tool, opt = toolOpt(), amt = toolAmt();
   const r = await run(() => eel.tool_apply(key, opt, amt)());
   const stay = tool === key;                              // still in the same tool? then stay (you may want to go on editing)
   keepMode = stay; handle(r); keepMode = false;
   if (stay && r && r.processed) {
-    previewing = null; applyToolSlider(); render();
+    previewing = null; applyToolSlider(); if (key === "levels") resetLevels(); if (key === "colour") resetMix(false); render();
     $("toolInfo").textContent = "Applied. Pick another option to preview the next edit, or press Close.";
     loadThumbs(key);                                      // the pictures on the wheel now show the new image
   }
@@ -960,7 +1593,8 @@ function rzParams() {
   const r = rzCalc(); if (r.msg) { toast(r.msg, "err"); return null; }
   if (rzModeName === "percent") return { mode:"percent", pw:+$("rzPW").value, ph:+$("rzPH").value };
   if (rzModeName === "social") return { mode:"social", w:r.w, h:r.h, fit:r.fit };
-  return { mode:"size", w:r.w, h:r.h };
+  const unit = $("rzUnit").value;                         // a size given in cm / in / mm also fixes the print resolution
+  return { mode:"size", w:r.w, h:r.h, dpi: unit === "px" ? 0 : (+$("rzDpi").value || 300) };
 }
 function rzType(which) {                                  // typing a width fills in the height (and back) while the lock is on
   if ($("rzLock").checked) {
@@ -1015,15 +1649,61 @@ function updateConvInfo() {
   const f = items[sel], q = (f === "JPG" || f === "WEBP" || f === "HEIC") ? ` at quality ${toolAmt()}` : "";
   $("convInfo").textContent = (hasImage ? `This image (${imgW} x ${imgH} px)` : "No image open") + ` -> ${f}${q}`;
 }
+/* Convert inside the editor: the picture changes as an editing step, so you can keep editing or undo it */
+async function convApply() {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  keepMode = true; handle(await run(() => eel.convert_in_editor(items[sel], toolAmt() || 90)())); keepMode = false;
+  updateConvInfo();
+}
 async function convSaveAs() {
   if (!hasImage) return toast("Please open an image first.", "err");
-  handle(await run(() => eel.convert_current(items[sel], toolAmt() || 90)()));
+  keepMode = true; handle(await run(() => eel.convert_current(items[sel], toolAmt() || 90)())); keepMode = false;
 }
-async function convBatch() { handle(await run(() => eel.convert_files(items[sel], toolAmt() || 90)())); }
 
 /* ---------- popups ---------- */
 function openModal(t) { $("modalTitle").textContent = t; $("modalBody").innerHTML = ""; $("modal").style.display = "flex"; }
 function closeModal() { $("modal").style.display = "none"; }
+const LAB_TITLES = {edge:"Edge Detection",kernel:"Spatial Filtering",intensity:"Intensity Transforms",noise:"Noise and Image Quality",frequency:"Frequency Domain",morphology:"Morphology",match:"Histogram Matching",colors:"Color Spaces",resize_interp:"Resize Interpolation",quantize:"K-means Color Quantization"};
+function labField(label, control) { return `<label style="display:block;margin:10px 0;color:#aebbd2">${label}<br>${control}</label>`; }
+function labSelect(id, options) { return `<select id="${id}" style="width:100%">${options.map(x=>`<option>${x}</option>`).join("")}</select>`; }
+function startLab(kind) {
+  if (!hasImage) return toast("Please open an image first.", "err");
+  openModal(LAB_TITLES[kind]);
+  const body = $("modalBody");
+  if (kind === "edge") body.innerHTML = labField("Detector",labSelect("labMethod",["Sobel","Prewitt","Laplacian","Canny"])) + labField("Canny threshold",'<input id="labThreshold" type="number" value="80" min="1" max="255">') + '<button class="btn primary" onclick="applyLab(\'edge\',{method:$(\'labMethod\').value,threshold:+$(\'labThreshold\').value})">Apply edge detection</button>';
+  if (kind === "kernel") body.innerHTML = labField("Kernel size",'<select id="kernelSize" onchange="drawKernel()"><option>3</option><option>5</option></select>') + labField("Preset",'<select id="kernelPreset" onchange="setKernelPreset()"><option>Custom</option><option>Mean</option><option>Gaussian</option><option>Emboss</option><option>Sharpen</option></select>') + '<div id="kernelGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px"></div>' + labField("Divisor (optional)",'<input id="kernelDiv" type="number" value="1" step="any">') + '<button class="btn primary" onclick="applyKernel()">Apply kernel</button>';
+  if (kind === "intensity") body.innerHTML = labField("Transform",labSelect("labMethod",["Gamma","Log","Power-law","Bit-plane","Intensity-level slicing"])) + labField("Gamma / power / bit (0–7)",'<input id="labValue" type="number" value="1" min="0.1" max="7" step="0.1" oninput="drawCurve()">') + labField("Slice range (low, high)",'<div style="display:flex;gap:8px"><input id="sliceLow" type="number" value="80"><input id="sliceHigh" type="number" value="160"></div>') + '<canvas id="curveCanvas" width="420" height="100" style="width:100%;background:#080b13;border-radius:8px"></canvas><br><button class="btn primary" onclick="applyIntensity()">Apply transform</button>';
+  if (kind === "noise") body.innerHTML = labField("Noise type",labSelect("noiseType",["Gaussian","Salt-and-pepper"])) + labField("Amount / standard deviation (%)",'<input id="noiseAmount" type="number" value="5" min="1" max="100">') + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="applyNoise()">Add noise</button><button class="btn" onclick="applyDenoise(\'Mean\')">Mean filter 3×3</button><button class="btn" onclick="applyDenoise(\'Median\')">Median filter 3×3</button><button class="btn" onclick="showMetrics()">Show MSE / PSNR</button></div><div id="labResult" style="margin-top:10px"></div>';
+  if (kind === "frequency") body.innerHTML = '<button class="btn" onclick="showSpectrum()">View FFT spectrum</button>' + labField("Filter",labSelect("freqFilter",["Ideal","Gaussian","Butterworth"])) + labField("Pass",labSelect("freqPass",["Low-pass","High-pass"])) + labField("Cutoff frequency",'<input id="freqCutoff" type="number" value="30" min="1">') + labField("Butterworth order",'<input id="freqOrder" type="number" value="2" min="1" max="8">') + '<button class="btn primary" onclick="applyFrequency()">Apply filter</button>';
+  if (kind === "morphology") body.innerHTML = labField("Operation",labSelect("morphOp",["Erosion","Dilation","Opening","Closing"])) + labField("B/W threshold",'<input id="morphThreshold" type="number" value="127" min="0" max="255">') + '<p>Operations use a 3×3 square structuring element.</p><button class="btn primary" onclick="applyMorphology()">Apply morphology</button>';
+  if (kind === "match") body.innerHTML = '<button class="btn" onclick="pickMatchReference()">Choose reference image…</button><div id="matchStatus" style="margin:8px 0">No reference image selected</div><button class="btn primary" onclick="applyLab(\'match\')">Match histogram</button><button class="btn" onclick="showHistOverlay()">View before / after histograms</button>';
+  if (kind === "colors") body.innerHTML = labField("Color space",labSelect("labSpace",["HSV","YCbCr","Lab"])) + '<button class="btn primary" onclick="showLabChannels()">View channels</button>';
+  if (kind === "resize_interp") body.innerHTML = labField("Interpolation",labSelect("resizeMethod",["Nearest","Bilinear","Bicubic","Lanczos"])) + labField("Scale (%)",'<input id="resizePercent" type="number" value="50" min="1" max="400">') + '<button class="btn primary" onclick="applyResizeInterp()">Resize image</button>';
+  if (kind === "quantize") body.innerHTML = labField("Number of colors",'<input id="quantColors" type="number" value="8" min="2" max="32">') + '<button class="btn primary" onclick="applyLab(\'quantize\',{colors:+$(\'quantColors\').value})">Apply k-means</button>';
+  if (kind === "kernel") drawKernel();
+  if (kind === "intensity") drawCurve();
+}
+function drawKernel() {
+  const n=+$('kernelSize').value, grid=$('kernelGrid'), presets={Mean:Array(n*n).fill(1/(n*n)),Gaussian:n===3?[1,2,1,2,4,2,1,2,1].map(x=>x/16):[1,4,6,4,1,4,16,24,16,4,6,24,36,24,6,4,16,24,16,4,1,4,6,4,1].map(x=>x/256),Emboss:n===3?[-2,-1,0,-1,1,1,0,1,2]:[-2,-2,-1,0,0,-2,-1,0,1,0,-1,0,1,1,1,0,1,1,2,2,0,0,1,2,2],Sharpen:n===3?[0,-1,0,-1,5,-1,0,-1,0]:[0,0,-1,0,0,0,-1,-1,-1,0,-1,-1,13,-1,-1,0,-1,-1,-1,0,0,0,-1,0,0]};
+  const identity=Array.from({length:n*n},(_,i)=>i===Math.floor(n*n/2)?1:0);
+  grid.style.gridTemplateColumns=`repeat(${n},1fr)`; grid.innerHTML=Array.from({length:n*n},(_,i)=>`<input class="kernelCell" type="number" step="any" value="${(presets[$('kernelPreset')?.value]||identity)[i]}" style="min-width:0;width:100%;text-align:center;padding:6px">`).join("");
+}
+function setKernelPreset() { drawKernel(); }
+function kernelValues() { let values=[...document.querySelectorAll('.kernelCell')].map(x=>+x.value), div=+$('kernelDiv').value||1; return values.map(v=>v/div); }
+function applyKernel() { const n=+$('kernelSize').value,k=kernelValues(); applyLab('kernel',{kernel:Array.from({length:n},(_,i)=>k.slice(i*n,(i+1)*n))}); }
+function drawCurve() { const c=$('curveCanvas'); if(!c)return; const g=c.getContext('2d'); g.clearRect(0,0,c.width,c.height); g.strokeStyle='#2a3452';g.beginPath();g.moveTo(12,88);g.lineTo(408,12);g.stroke();g.strokeStyle='#71a7ff';g.beginPath();for(let i=0;i<256;i++){const x=12+i*396/255, m=$('labMethod').value, v=+$('labValue').value||1, yv=m==='Log'?Math.log1p(i/255*9)/Math.log(10)*255:m==='Gamma'?Math.pow(i/255,1/v)*255:Math.pow(i/255,v)*255;const y=88-yv*76/255;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke(); }
+function applyIntensity() { const method=$('labMethod').value, value=+$('labValue').value||1, range=[+$('sliceLow').value,+$('sliceHigh').value]; applyLab('intensity',{mode:method,value,range}); }
+async function applyLab(kind,params={}) { const r=await run(()=>eel.lab_apply(kind,params)()); handle(r); if(r&&r.processed) toast('Applied '+(LAB_TITLES[kind]||kind)); }
+function applyNoise() { applyLab('noise',{noise:$('noiseType').value,amount:+$('noiseAmount').value/100}); }
+function applyDenoise(filter) { applyLab('denoise',{filter}); }
+async function showMetrics() { const r=await eel.lab_apply('metric',{})(); if(r.error)return toast(r.error,'err'); $('labResult').textContent=`MSE: ${r.mse.toFixed(3)}   ·   PSNR: ${Number.isFinite(r.psnr)?r.psnr.toFixed(2)+' dB':'∞ dB'}`; }
+function applyFrequency() { applyLab('frequency',{filter:$('freqFilter').value,pass:$('freqPass').value,cutoff:+$('freqCutoff').value,order:+$('freqOrder').value}); }
+function applyMorphology() { applyLab('morphology',{operation:$('morphOp').value,threshold:+$('morphThreshold').value}); }
+async function pickMatchReference() { const r=await eel.lab_reference()(); if(r.error)return toast(r.error,'err'); if(r.preview){$('matchStatus').textContent=r.status; $('matchStatus').insertAdjacentHTML('beforeend',`<img src="${r.preview}" style="display:block;max-height:90px;margin-top:6px">`);} }
+async function showLabChannels() { const r=await eel.lab_channels($('labSpace').value)(); if(r.error)return toast(r.error,'err'); openModal($('labSpace').value+' channels'); for(const c of r.channels)$('modalBody').insertAdjacentHTML('beforeend',`<div style="display:inline-block;margin:8px">${c.name}<img src="${c.url}" style="display:block;max-width:220px"></div>`); }
+async function showSpectrum() { const r=await eel.lab_spectrum()(); if(r.error)return toast(r.error,'err'); openModal('FFT magnitude spectrum'); $('modalBody').innerHTML=`<img src="${r.url}" style="max-width:100%">`; }
+function applyResizeInterp() { applyLab('resize_interp',{method:$('resizeMethod').value,percent:+$('resizePercent').value}); }
+async function showHistOverlay() { const r=await eel.histogram()(); if(r.error)return toast(r.error,'err'); openModal('Histogram before and after matching'); $('modalBody').insertAdjacentHTML('beforeend','<div style="color:#aebbd2;margin-bottom:6px">Original: red / green / blue &nbsp; · &nbsp; Processed: pink / mint / cyan</div>'); plot('Before and after (all RGB channels)',[{data:r.orig[0],color:'#ef4444'},{data:r.orig[1],color:'#22c55e'},{data:r.orig[2],color:'#3b82f6'},{data:r.proc[0],color:'#fb91a5'},{data:r.proc[1],color:'#7ce8b6'},{data:r.proc[2],color:'#80d8ff'}]); }
 function plot(title, series, ymax) {
   const c = document.createElement("canvas"); c.width = 520; c.height = 300;
   const g = c.getContext("2d"), W = c.width, H = c.height, p = 34;
@@ -1052,11 +1732,6 @@ async function showProfile() {
   openModal("Horizontal Pixel Intensity Profile");
   plot("Middle row intensity", [{ data: r.row, color: "#e2e8f0" }], 255);
 }
-async function showRGB() {
-  const r = await eel.rgb_channels()(); if (r.error) return toast(r.error, "err");
-  openModal("RGB Channel Split");
-  for (const ch of r.channels) $("modalBody").insertAdjacentHTML("beforeend", `<div>${ch.name} Channel<img src="${ch.url}"></div>`);
-}
 
 /* ---------- keyboard + drag & drop ---------- */
 addEventListener("keydown", e => {
@@ -1068,18 +1743,17 @@ addEventListener("keydown", e => {
     else if (k === "escape") { if (cropping) cancelCrop(); else if (tool) cancelTool(); }
     return;
   }
+  if (e.ctrlKey || e.metaKey) {                          // works everywhere, also while a tool or the crop box is open
+    if (k === "o") { e.preventDefault(); openImg(); }
+    else if (k === "z") { e.preventDefault(); hist(e.shiftKey ? eel.redo : eel.undo); }
+    else if (k === "y") { e.preventDefault(); hist(eel.redo); }
+    return;
+  }
   if (cropping || tool) {
     if (k === "enter") cropping ? applyCrop() : applyTool();
     else if (k === "escape") cropping ? cancelCrop() : cancelTool();
     else if (k === "arrowleft") step(-1); else if (k === "arrowright") step(1);
     else if (e.code === "Space" && tool && !e.repeat) { e.preventDefault(); peekOn(); }
-    return;
-  }
-  if (e.ctrlKey || e.metaKey) {
-    if (k === "o") { e.preventDefault(); openImg(); }
-    else if (k === "s") { e.preventDefault(); saveImg(); }
-    else if (k === "z") { e.preventDefault(); e.shiftKey ? call(eel.redo) : call(eel.undo); }
-    else if (k === "y") { e.preventDefault(); call(eel.redo); }
     return;
   }
   if (k === "escape") { closeModal(); closeDrawer(); }
@@ -1103,6 +1777,7 @@ addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", e => {
   e.preventDefault(); depth = 0; $("drop").classList.remove("on");
   const f = e.dataTransfer.files[0]; if (!f) return;
+  if (!confirmDiscard()) return;
   if (!f.type.startsWith("image/") && !/\.(jpe?g|png|bmp|webp|tiff?|gif|ico|heic|heif)$/i.test(f.name)) return toast("That is not an image file", "err");
   const rd = new FileReader();
   rd.onload = async () => handle(await run(() => eel.open_data(rd.result, f.name)()));
